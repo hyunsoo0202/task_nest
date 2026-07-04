@@ -1,0 +1,618 @@
+:root {
+  /* "Day nest" — pale morning-mist stone, warm eggshell surfaces, one
+     confident amber accent (golden hour) with moss green as the quiet
+     second voice. Chosen deliberately over a cream/terracotta palette so
+     the app doesn't read as a generic template. */
+  --bg: #e8e6dc;
+  --surface: #f6f4ec;
+  --surface-sunk: #dfdccd;
+  --ink: #26251e;
+  --ink-muted: #6e6b5a;
+  --border: #d4cfbc;
+
+  --accent: #c1791e;
+  --accent-hover: #a5651a;
+  --on-accent: #2b1a06;
+
+  --moss: #4b6b4a;
+  --moss-hover: #3b5539;
+
+  --rust: #a6483a;
+  --rust-hover: #8c3a2e;
+
+  --radius: 16px;
+  --radius-input: 10px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgba(38, 36, 26, 0.05), 0 10px 24px -12px rgba(38, 36, 26, 0.22);
+
+  --font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fraunces', 'Noto Serif KR', serif;
+
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* "Night nest" — bark and embers. */
+    --bg: #1c1b16;
+    --surface: #262419;
+    --surface-sunk: #201f16;
+    --ink: #ede9dc;
+    --ink-muted: #a7a290;
+    --border: #3a382a;
+
+    --accent: #e0983f;
+    --accent-hover: #edb064;
+    --on-accent: #2b1a06;
+
+    --moss: #7fa37d;
+    --moss-hover: #99b896;
+
+    --rust: #c97263;
+    --rust-hover: #db8b7d;
+
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.logo-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.view-tabs,
+.period-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface-sunk);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+}
+
+.view-tab-active,
+.period-tab-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow);
+}
+
+.view-tab-active:hover,
+.period-tab-active:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.date-nav-label {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.date-nav-input {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  padding: 6px 10px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.field input[type='text'] {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.field input[type='text']:focus-visible {
+  border-color: var(--accent);
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--surface-sunk);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-danger {
+  color: var(--rust);
+  border-color: var(--rust);
+}
+
+.btn-danger:hover {
+  background: var(--rust);
+  border-color: var(--rust);
+  color: #fff;
+}
+
+.btn-small {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+
+.empty-state {
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 48px 0;
+}
+
+.form-error {
+  color: var(--rust);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.todo-item:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--border);
+}
+
+/* Custom ring checkbox — echoes the woven-ring logomark instead of a
+   default square checkbox. Requires the label/span wrapper in TodoItem. */
+.todo-check {
+  position: relative;
+  display: inline-flex;
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.todo-check input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.todo-check-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.todo-check-mark::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid var(--on-accent);
+  border-bottom: 2px solid var(--on-accent);
+  transform: rotate(-45deg) scale(0);
+  transform-origin: center;
+  transition: transform 0.15s ease;
+  margin-top: -2px;
+}
+
+.todo-check input:checked + .todo-check-mark {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.todo-check input:checked + .todo-check-mark::after {
+  transform: rotate(-45deg) scale(1);
+}
+
+.todo-check input:focus-visible + .todo-check-mark {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.todo-check:hover .todo-check-mark {
+  border-color: var(--accent);
+}
+
+.todo-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.todo-item-title {
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.todo-item-completed .todo-item-title {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.todo-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 12, 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  overflow-y: auto;
+}
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: var(--shadow);
+}
+
+.todo-form h2 {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.todo-form .field {
+  margin-bottom: 16px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.config-error {
+  max-width: 640px;
+  margin: 60px auto;
+  padding: 0 20px;
+  line-height: 1.6;
+}
+
+.config-error h1 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.config-error code {
+  background: var(--surface-sunk);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.9em;
+}
+
+/* ---------------------------------------------------------------------- */
+/* View transition                                                         */
+/* ---------------------------------------------------------------------- */
+
+.app-view {
+  animation: view-fade-in 0.2s ease;
+}
+
+@keyframes view-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Statistics page                                                         */
+/* ---------------------------------------------------------------------- */
+
+.stats-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.period-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.period-label {
+  font-weight: 600;
+}
+
+.stat-headline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rate-ring-track {
+  stroke: var(--border);
+}
+
+.rate-ring-progress {
+  stroke: var(--accent);
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.stat-headline-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-headline-value {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.stat-headline-rate {
+  font-size: 15px;
+  color: var(--ink-muted);
+}
+
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chart-section h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Charts (RateLineChart, CountBarChart)                                   */
+/* ---------------------------------------------------------------------- */
+
+.chart-container {
+  position: relative;
+}
+
+.chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--surface-sunk);
+  border-radius: var(--radius);
+}
+
+.chart-gridline {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart-axis-line {
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+}
+
+.chart-axis-label {
+  fill: var(--ink-muted);
+  font-size: 10px;
+}
+
+.chart-line {
+  stroke-width: 2;
+}
+
+.chart-line-series-1 {
+  stroke: var(--accent);
+}
+
+.chart-point-series-1 {
+  fill: var(--accent);
+}
+
+.chart-bar-series-1 {
+  fill: var(--accent);
+}
+
+.chart-bar-series-2 {
+  fill: var(--moss);
+}
+
+.chart-hit-target {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.chart-hit-target:focus {
+  outline: none;
+}
+
+.chart-hit-target:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.chart-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.chart-legend-swatch-series-1 {
+  background: var(--accent);
+}
+
+.chart-legend-swatch-series-2 {
+  background: var(--moss);
+}
+
+.chart-tooltip {
+  position: absolute;
+  transform: translate(-50%, -120%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--ink);
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 2;
+}
